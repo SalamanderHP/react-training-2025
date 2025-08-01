@@ -25,6 +25,30 @@ const postData = [
 
 function PostList() {
   const [posts, setPosts] = useState([]);
+  const [formData, setFormData] = useState({
+    name: '',
+    description: '',
+  });
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
+  };
+
+  const handleAddPost = (e) => {
+    e.preventDefault();
+
+    const newPost = {
+      id: Date.now(),
+      name: formData.name,
+      description: formData.description,
+      createdAt: new Date().toISOString(),
+    };
+
+    setPosts([newPost, ...posts]);
+    setFormData({ name: '', description: '' });
+  };
+
 
   const total = useMemo(() => {
     return posts.length;
@@ -46,6 +70,25 @@ function PostList() {
 
   return (
     <div className="post-list">
+      <form className="post-form" onSubmit={handleAddPost}>
+        <h2>Create New Post</h2>
+        <input
+          type="text"
+          name="name"
+          placeholder="Post Title"
+          value={formData.name}
+          onChange={handleInputChange}
+          required
+        />
+        <textarea
+          name="description"
+          placeholder="Post Description"
+          value={formData.description}
+          onChange={handleInputChange}
+          required
+        />
+        <button type="submit">Add Post</button>
+      </form>
       {posts.map(post => (
         <div className="post-card" key={post.id}>
           <h2 className="post-name">{post.name}</h2>
