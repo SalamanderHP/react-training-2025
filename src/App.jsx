@@ -7,6 +7,7 @@ import DashboardLayout from './pages/DashboardLayout';
 import DashboardHome from './pages/DashboardHome';
 import Settings from './pages/Settings';
 import NotFound from './pages/NotFound';
+import './App.css';
 
 function App() {
   return (
